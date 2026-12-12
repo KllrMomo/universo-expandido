@@ -1,31 +1,20 @@
-import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
-import "../styles/footers.css";
+import { Link } from 'react-router-dom'
+import SocialIcons from './SocialIcons'
+import '../styles/footers.css'
 
-const links = ['Home', 'Works', 'Blog', 'About'];
-
-export default function Footer({ name = 'Nadia Islas' }) {
+export default function Footer() {
   return (
     <footer className="footer">
-
-      <div className="footer__inner">
-        <ul className="footer__social">
-            <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-            <a href="#" aria-label="Twitter"><FaTwitter /></a>
-            <a href="#" aria-label="Instagram"><FaInstagram /></a>
-        </ul>
-
-        <nav className="footer__nav">
-          <ul>
-            {links.map((link) => (
-              <li key={link}>
-                <a href={`#${link.toLowerCase()}`}>{link}</a>
-              </li>
-            ))}
-          </ul>
+      <div className="footer__top">
+        <SocialIcons className="footer__social" />
+        <nav className="footer__nav" aria-label="Navegación del pie de página">
+          <Link to="/">Home</Link>
+          <Link to="/trabajos">Trabajos</Link>
+          <Link to="/#bio">Bio</Link>
         </nav>
-
-        <h1 className="footer__title">{name}</h1>
       </div>
+      <p className="footer__name">Nadia Islas</p>
+      <p className="footer__copyright">© {new Date().getFullYear()} Nadia Islas</p>
     </footer>
-  );
+  )
 }

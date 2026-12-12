@@ -1,77 +1,130 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&display=swap');
-
-:root {
-  --grid-ink: #3b1414;
-  --grid-placeholder: #d9d9d9;
+/* ---------- Página Trabajos ---------- */
+.trabajos {
+  padding: 2rem 1.5rem 4rem;
 }
 
-.grid-section {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 24px 28px 48px;
-}
-
-.grid-section__title {
-  margin: 0 0 24px;
+.trabajos__eyebrow,
+.detail__eyebrow,
+.not-found__eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--terracota);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
   text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-weight: 900;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  color: var(--grid-ink);
-}
-
-.grid-section__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 3), 1fr);
-  gap: 40px 16px;
-}
-
-.grid-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-decoration: none;
-  color: var(--grid-ink);
-}
-
-.grid-item__media {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  background: var(--grid-placeholder);
-  overflow: hidden;
-}
-
-.grid-item__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.grid-item:hover .grid-item__media img {
-  transform: scale(1.04);
-}
-
-.grid-item__title {
-  text-align: center;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-@media (min-width: 768px) {
-  .grid-section__list {
-    gap: 56px 32px;
-  }
+.trabajos__title {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--vino);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 700;
+  text-align: center;
+}
 
-  .grid-item__title {
-    font-size: 15px;
-  }
+.trabajos__intro {
+  margin: 0 auto 2rem;
+  color: var(--cafe);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.project-grid {
+  display: grid;
+  width: min(100%, 900px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+  margin: 0 auto;
+}
+
+.project-grid__empty { text-align: center; }
+
+/* ---------- Página Detalle ---------- */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) minmax(0, 440px);
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  align-items: start;
+  justify-content: center;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.detail__figure { min-width: 0; margin: 0; text-align: center; }
+.detail__img {
+  display: grid;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  place-items: center;
+  background: var(--gris-claro);
+}
+.detail__img img { width: 100%; height: 100%; object-fit: cover; }
+.detail__placeholder {
+  padding: 1rem;
+  color: var(--terracota);
+  font-family: var(--font-titulo);
+  font-size: 1.5rem;
+}
+.detail__figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--cafe);
+  font-size: 0.65rem;
+}
+
+.detail__eyebrow { text-align: left; }
+.detail__title {
+  margin-bottom: 1.25rem;
+  color: var(--vino);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.detail__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  color: var(--negro);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  list-style: none;
+}
+
+.detail__list strong { color: var(--vino); }
+.detail__back {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--terracota);
+  color: var(--terracota);
+  font-size: 0.75rem;
+  transition: color 180ms ease;
+}
+.detail__back:hover { color: var(--vino); }
+.detail--empty { display: block; text-align: center; }
+.detail--empty .detail__title { margin-top: 0.5rem; }
+
+/* ---------- Página no encontrada ---------- */
+.not-found { padding: 5rem 1.5rem; text-align: center; }
+.not-found__title { margin-bottom: 0.75rem; font-size: clamp(2rem, 5vw, 3rem); }
+.not-found__text { color: var(--cafe); font-size: 0.9rem; }
+.not-found__link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--terracota);
+  color: var(--terracota);
+}
+
+@media (max-width: 700px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+  .detail { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .detail__figure { width: min(100%, 320px); margin: 0 auto; }
+  .detail__eyebrow { text-align: center; }
+  .detail__title { text-align: center; }
+}
+
+@media (max-width: 360px) {
+  .project-grid { grid-template-columns: 1fr; }
 }

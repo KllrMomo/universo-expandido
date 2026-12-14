@@ -1,12 +1,22 @@
-import '../styles/project-card.css';
+import { Link } from 'react-router-dom'
+import '../styles/project-card.css'
 
-export default function ProjectCard({ title = 'Nombre', image, href = '#' }) {
+// variant: 'grid' (página Trabajos) | 'carousel' (landing)
+export default function ProjectCard({ proyecto, variant = 'grid' }) {
   return (
-    <a className="project-card" href={href}>
-      <div className="project-card__media">
-        {image && <img src={image} alt={title} draggable="false" />}
+    <Link
+      to={`/trabajos/${proyecto.id}`}
+      className={`project-card project-card--${variant}`}
+      aria-label={`Ver detalles de ${proyecto.titulo}`}
+    >
+      <div className="project-card__img">
+        {proyecto.imagen ? (
+          <img src={proyecto.imagen} alt={`Imagen de ${proyecto.titulo}`} loading="lazy" />
+        ) : (
+          <span className="project-card__placeholder" aria-hidden="true">{proyecto.titulo}</span>
+        )}
       </div>
-      <span className="project-card__title">{title}</span>
-    </a>
-  );
+      <h3 className="project-card__title">{proyecto.titulo}</h3>
+    </Link>
+  )
 }

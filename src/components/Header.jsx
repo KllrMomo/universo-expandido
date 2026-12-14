@@ -1,27 +1,21 @@
-import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
-import "../styles/header.css";
+import { Link, NavLink } from 'react-router-dom'
+import SocialIcons from './SocialIcons'
+import '../styles/header.css'
 
 export default function Header() {
   return (
     <header className="header">
-      <div className="header__inner">
-        <a href="/" className="header__logo">
-          Universo Expandido
-        </a>
+      <Link to="/" className="header__logo" aria-label="Universo Expandido, ir al inicio">
+        Universo Expandido
+      </Link>
 
-        <nav className="header__nav">
-          <a href="/">HOME</a>
-          <a href="/works">WORKS</a>
-          <a href="/blog">BLOG</a>
-          <a href="/about">ABOUT</a>
-        </nav>
+      <nav className="header__nav" aria-label="Navegación principal">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/trabajos">Trabajos</NavLink>
+        <Link to="/#bio">Bio</Link>
+      </nav>
 
-        <div className="header__socials">
-          <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-          <a href="#" aria-label="Twitter"><FaTwitter /></a>
-          <a href="#" aria-label="Instagram"><FaInstagram /></a>
-        </div>
-      </div>
+      <SocialIcons className="header__social" />
     </header>
-  );
+  )
 }

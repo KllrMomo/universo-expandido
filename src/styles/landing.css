@@ -1,0 +1,105 @@
+.landing__title-wrap {
+  background: #fff;
+  padding: 0.6rem 1rem 0.8rem;
+  text-align: center;
+}
+
+.landing__title {
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 700;
+  color: var(--vino);
+}
+
+.landing__hero {
+  position: relative;
+  display: grid;
+  min-height: clamp(220px, 35vw, 420px);
+  overflow: hidden;
+  place-items: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 75% 35%, rgba(248, 244, 236, 0.32), transparent 35%),
+    linear-gradient(125deg, var(--ciruela), var(--terracota) 58%, var(--taupe));
+  color: #fff;
+  text-align: center;
+}
+
+.landing__hero::before,
+.landing__hero::after {
+  position: absolute;
+  width: min(42vw, 360px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  content: '';
+}
+
+.landing__hero::before { transform: translate(-22%, 12%); }
+.landing__hero::after { transform: translate(22%, -12%) scale(0.72); }
+
+.landing__hero-content { position: relative; z-index: 1; }
+.landing__hero-kicker {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.landing__hero-caption {
+  margin: 0;
+  font-family: var(--font-titulo);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+}
+
+.landing__carousel {
+  background: var(--gris-claro);
+  padding: 2.5rem 0 2rem;
+}
+
+.landing__bio {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 520px);
+  gap: clamp(1.5rem, 5vw, 3rem);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+  background: var(--terracota);
+  color: #fff;
+  scroll-margin-top: 1rem;
+}
+
+.landing__bio-photo {
+  display: grid;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 2rem 2rem 0.5rem 0.5rem;
+  background: var(--ciruela);
+}
+
+.landing__bio-photo span {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-titulo);
+  font-size: clamp(4rem, 10vw, 7rem);
+}
+
+.landing__bio-text h2 {
+  margin-bottom: 1rem;
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.landing__bio-text p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+@media (max-width: 700px) {
+  .landing__bio { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .landing__bio-photo { width: min(100%, 260px); margin: 0 auto; }
+  .landing__bio-text p { text-align: left; }
+}

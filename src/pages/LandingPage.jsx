@@ -1,5 +1,6 @@
 import ProjectCarousel from '../components/ProjectCarousel'
 import trabajos from '../data/trabajos'
+import bioPic from '../assets/bio_pic.jpeg'
 import '../styles/landing.css'
 
 export default function LandingPage() {
@@ -22,7 +23,10 @@ export default function LandingPage() {
 
       <section className="landing__bio" id="bio">
         <div className="landing__bio-photo" aria-hidden="true">
-          <span>NI</span>
+          <img
+            src={bioPic}
+            alt="Foto de Nadia Islas"
+          />
         </div>
         <div className="landing__bio-text">
           <h2>BIO</h2>

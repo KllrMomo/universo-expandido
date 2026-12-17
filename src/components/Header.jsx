@@ -1,12 +1,13 @@
 import { Link, NavLink } from 'react-router-dom'
 import SocialIcons from './SocialIcons'
+import logo from '../assets/logo.png'
 import '../styles/header.css'
 
 export default function Header() {
   return (
     <header className="header">
       <Link to="/" className="header__logo" aria-label="Universo Expandido, ir al inicio">
-        Universo Expandido
+        <img src={logo} alt="Logo de Universo Expandido" />
       </Link>
 
       <nav className="header__nav" aria-label="Navegación principal">
